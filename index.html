@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kalakai News</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f3f4f6;
+    color:#1f2937;
+}
+
+/* =========================
+   TOPBAR
+========================= */
+
+.topbar{
+    width:100%;
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 40px;
+    position:sticky;
+    top:0;
+    z-index:999;
+    box-shadow:0 2px 15px rgba(0,0,0,0.05);
+}
+
+.menu-btn{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:600;
+    color:#2563eb;
+    cursor:pointer;
+}
+
+.menu-icon{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#2563eb;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:20px;
+}
+
+.search-box{
+    width:45%;
+    display:flex;
+    background:#f1f5f9;
+    border-radius:50px;
+    overflow:hidden;
+    border:1px solid #dbeafe;
+}
+
+.search-box input{
+    flex:1;
+    border:none;
+    background:transparent;
+    padding:14px 20px;
+    outline:none;
+}
+
+.search-box button{
+    width:65px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.top-actions{
+    display:flex;
+    gap:12px;
+}
+
+.btn{
+    padding:12px 24px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn-primary{
+    background:#2563eb;
+    color:white;
+}
+
+.btn-primary:hover{
+    background:#1d4ed8;
+}
+
+.btn-outline{
+    background:white;
+    color:#2563eb;
+    border:2px solid #2563eb;
+}
+
+.btn-outline:hover{
+    background:#eff6ff;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+    width:92%;
+    max-width:1400px;
+    margin:auto;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo-section{
+    display:flex;
+    justify-content:center;
+    padding:35px 0;
+}
+
+.logo{
+    font-size:70px;
+    font-weight:700;
+    letter-spacing:-2px;
+}
+
+.logo span:nth-child(1){ color:#2563eb; }
+.logo span:nth-child(2){ color:#7c3aed; }
+.logo span:nth-child(3){ color:#ef4444; }
+.logo span:nth-child(4){ color:#f97316; }
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+    background:linear-gradient(to right,#2563eb,#3b82f6);
+    border-radius:14px;
+    overflow:auto;
+    margin-bottom:30px;
+}
+
+.navbar ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+    padding:0 25px;
+    white-space:nowrap;
+}
+
+.navbar li{
+    color:white;
+    padding:18px 0;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.navbar li:hover{
+    opacity:0.7;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    background:linear-gradient(135deg,#dcfce7,#d9f99d);
+    border-radius:25px;
+    padding:40px;
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:30px;
+    margin-bottom:40px;
+}
+
+.hero-left h1{
+    font-size:45px;
+    color:#166534;
+    margin-bottom:20px;
+}
+
+.hero-left p{
+    line-height:1.9;
+    margin-bottom:25px;
+    color:#374151;
+}
+
+.hero-btn{
+    display:inline-block;
+    background:#facc15;
+    color:#111827;
+    padding:14px 28px;
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:700;
+    transition:0.3s;
+}
+
+.hero-btn:hover{
+    transform:translateY(-3px);
+}
+
+.hero-right{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.hero-card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 4px 18px rgba(0,0,0,0.06);
+}
+
+.hero-card:hover{
+    transform:translateY(-6px);
+}
+
+.hero-card img{
+    width:100%;
+    height:170px;
+    object-fit:cover;
+}
+
+.hero-card h4{
+    padding:15px;
+    font-size:14px;
+    line-height:1.7;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    background:#0f172a;
+    color:white;
+    padding:40px;
+    text-align:center;
+    margin-top:50px;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal{
+    display:none;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.65);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    padding:20px;
+}
+
+.modal-content{
+    background:white;
+    width:90%;
+    max-width:400px;
+    border-radius:20px;
+    padding:30px;
+    position:relative;
+}
+
+.modal-content h2{
+    margin-bottom:20px;
+    color:#2563eb;
+}
+
+.modal-content input{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    margin-bottom:15px;
+    outline:none;
+}
+
+.modal-content button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.close{
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:30px;
+    cursor:pointer;
+}
+
+/* =========================
+   ARTICLE MODAL
+========================= */
+
+.article-modal-content{
+    background:white;
+    width:95%;
+    max-width:950px;
+    max-height:90vh;
+    overflow-y:auto;
+    border-radius:25px;
+    position:relative;
+}
+
+.article-modal-content img{
+    width:100%;
+    max-height:500px;
+    object-fit:contain;
+    background:black;
+}
+
+.article-body{
+    padding:35px;
+}
+
+.article-category{
+    display:inline-block;
+    background:#dbeafe;
+    color:#2563eb;
+    padding:6px 14px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.article-body h1{
+    font-size:34px;
+    margin-bottom:20px;
+    line-height:1.5;
+}
+
+.article-body p{
+    line-height:2;
+    text-align:justify;
+    color:#374151;
+    white-space:pre-line;
+    font-size:16px;
+}
+
+.close-btn{
+    position:absolute;
+    top:15px;
+    right:20px;
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:30px;
+    cursor:pointer;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.close-btn:hover{
+    background:#ef4444;
+    color:white;
+}
+
+/* =========================
+   USER INFO
+========================= */
+
+.user-info{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:600;
+    color:#2563eb;
+}
+
+.logout-btn{
+    background:#ef4444;
+    color:white;
+    border:none;
+    padding:8px 14px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:992px){
+
+    .topbar{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .search-box{
+        width:100%;
+    }
+
+    .hero{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .logo{
+        font-size:45px;
+    }
+
+    .hero-left h1{
+        font-size:32px;
+    }
+
+    .article-body h1{
+        font-size:28px;
+    }
+
+    .hero-right{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================
+     TOPBAR
+========================= -->
+
+<div class="topbar">
+
+    <div class="menu-btn">
+        <div class="menu-icon">☰</div>
+        MENU
+    </div>
+
+    <div class="search-box">
+
+        <input type="text" placeholder="Cari berita terbaru...">
+
+        <button>🔍</button>
+
+    </div>
+
+    <div class="top-actions" id="topActions">
+
+        <button class="btn btn-primary" onclick="openRegister()">
+            Daftar
+        </button>
+
+        <button class="btn btn-outline" onclick="openLogin()">
+            Masuk
+        </button>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     CONTENT
+========================= -->
+
+<div class="container">
+
+    <!-- LOGO -->
+
+    <div class="logo-section">
+
+        <div class="logo">
+            <span>Kalakai</span>
+            <span>News</span>
+            <span>.</span>
+            <span>ID</span>
+        </div>
+
+    </div>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <ul>
+
+            <li onclick="openMenu('News')">News</li>
+            <li onclick="openMenu('Finance')">Finance</li>
+            <li onclick="openMenu('Sport')">Sport</li>
+            <li onclick="openMenu('Travel')">Travel</li>
+            <li onclick="openMenu('Disabilitas')">Disabilitas</li>
+
+        </ul>
+
+    </div>
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <!-- LEFT -->
+
+        <div class="hero-left">
+
+            <h1>Kalakai News</h1>
+
+            <p>
+                Dapatkan berita terbaru, tercepat, dan terpercaya
+                dari seluruh Indonesia dan dunia.
+            </p>
+
+            <a href="#" class="hero-btn">
+                Lihat Berita
+            </a>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="hero-right">
+
+            <!-- STTI -->
+
+            <div class="hero-card"
+            onclick="window.location.href='https://i-tech.ac.id/berita/read/program-studi-sistem-informasi-raih-akreditasi'">
+
+                <img src="img/Itech.jpg" alt="Itech">
+
+                <h4>
+                    STTI NIIT I-TECH Raih Akreditasi Dengan Predikat "Baik Sekali"
+                </h4>
+
+            </div>
+
+            <!-- AMPUTASI -->
+
+            <div class="hero-card"
+            onclick="openArticle()">
+
+                <img src="img/inaf.jpg" alt="Sepak Bola Amputasi">
+
+                <h4>
+                    Sepak Bola Amputasi Indonesia Lolos ke Putaran Final Piala Dunia
+                </h4>
+
+            </div>
+
+            <!-- DISABILITAS -->
+
+            <div class="hero-card"
+            onclick="openDisabilitasArticle()">
+
+                <img src="img/Disabilitas.jpg" alt="Disabilitas">
+
+                <h4>
+                    Menembus Tembok Diskriminasi:
+                    Lapangan Kerja Masih Jauh dari Ramah Disabilitas
+                </h4>
+
+            </div>
+
+            <!-- ALAM INTUISI -->
+
+            <div class="hero-card"
+            onclick="openAlamIntuisi()">
+
+                <img src="img/hate.jpg" alt="Alam Intuisi">
+
+                <h4>
+                    Alam Intuisi : Tentang Kesempurnaan
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    © 2026 Kalakai News - Asep Nurholis 422411016
+
+</footer>
+
+<!-- =========================
+     REGISTER MODAL
+========================= -->
+
+<div class="modal" id="registerModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeRegister()">
+            &times;
+        </span>
+
+        <h2>Daftar Akun</h2>
+
+        <input type="text" id="regName" placeholder="Nama Lengkap">
+
+        <input type="email" id="regEmail" placeholder="Email">
+
+        <input type="password" id="regPassword" placeholder="Password">
+
+        <button onclick="registerUser()">
+            Daftar
+        </button>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     LOGIN MODAL
+========================= -->
+
+<div class="modal" id="loginModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeLogin()">
+            &times;
+        </span>
+
+        <h2>Login</h2>
+
+        <input type="email" id="loginEmail" placeholder="Email">
+
+        <input type="password" id="loginPassword" placeholder="Password">
+
+        <button onclick="loginUser()">
+            Login
+        </button>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     ARTICLE MODAL
+========================= -->
+
+<div class="modal" id="articleModal" onclick="outsideClose(event)">
+
+    <div class="article-modal-content">
+
+        <span class="close-btn" onclick="closeArticle()">
+            &times;
+        </span>
+
+        <img id="articleImage" src="" alt="Article Image">
+
+        <div class="article-body">
+
+            <span id="articleCategory" class="article-category"></span>
+
+            <h1 id="articleTitle"></h1>
+
+            <p id="articleText"></p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+/* =========================
+   STORAGE
+========================= */
+
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+let currentUser = JSON.parse(localStorage.getItem("currentUser")) || null;
+
+/* =========================
+   REGISTER MODAL
+========================= */
+
+function openRegister(){
+
+    document.getElementById("registerModal").style.display = "flex";
+
+}
+
+function closeRegister(){
+
+    document.getElementById("registerModal").style.display = "none";
+
+}
+
+/* =========================
+   LOGIN MODAL
+========================= */
+
+function openLogin(){
+
+    document.getElementById("loginModal").style.display = "flex";
+
+}
+
+function closeLogin(){
+
+    document.getElementById("loginModal").style.display = "none";
+
+}
+
+/* =========================
+   REGISTER
+========================= */
+
+function registerUser(){
+
+    const name = document.getElementById("regName").value;
+
+    const email = document.getElementById("regEmail").value;
+
+    const password = document.getElementById("regPassword").value;
+
+    if(name === "" || email === "" || password === ""){
+
+        alert("Semua field wajib diisi!");
+        return;
+
+    }
+
+    const existingUser = users.find(user => user.email === email);
+
+    if(existingUser){
+
+        alert("Email sudah digunakan!");
+        return;
+
+    }
+
+    users.push({
+        name:name,
+        email:email,
+        password:password
+    });
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Registrasi berhasil!");
+
+    closeRegister();
+
+}
+
+/* =========================
+   LOGIN
+========================= */
+
+function loginUser(){
+
+    const email = document.getElementById("loginEmail").value;
+
+    const password = document.getElementById("loginPassword").value;
+
+    const user = users.find(
+        user => user.email === email && user.password === password
+    );
+
+    if(!user){
+
+        alert("Email atau password salah!");
+        return;
+
+    }
+
+    localStorage.setItem("currentUser", JSON.stringify(user));
+
+    currentUser = user;
+
+    updateNavbar();
+
+    closeLogin();
+
+    alert("Login berhasil!");
+
+}
+
+/* =========================
+   NAVBAR USER
+========================= */
+
+function updateNavbar(){
+
+    const topActions = document.getElementById("topActions");
+
+    if(currentUser){
+
+        topActions.innerHTML = `
+        
+        <div class="user-info">
+
+            Halo, ${currentUser.name}
+
+            <button class="logout-btn" onclick="logout()">
+                Logout
+            </button>
+
+        </div>
+        
+        `;
+
+    }
+
+}
+
+/* =========================
+   LOGOUT
+========================= */
+
+function logout(){
+
+    localStorage.removeItem("currentUser");
+
+    location.reload();
+
+}
+
+/* =========================
+   MENU
+========================= */
+
+function openMenu(menuName){
+
+    if(!currentUser){
+
+        alert("Silahkan login terlebih dahulu!");
+
+        openLogin();
+
+        return;
+
+    }
+
+    alert("Membuka menu : " + menuName);
+
+}
+
+/* =========================
+   ARTICLE AMPUTASI
+========================= */
+
+function openArticle(){
+
+    if(!currentUser){
+
+        alert("Silahkan login terlebih dahulu!");
+
+        openLogin();
+
+        return;
+
+    }
+
+    document.getElementById("articleTitle").innerText =
+    "Sepak Bola Amputasi Indonesia";
+
+    document.getElementById("articleCategory").innerText =
+    "Olahraga";
+
+    document.getElementById("articleImage").src =
+    "img/inaf.jpg";
+
+    document.getElementById("articleText").innerText =
+`KalakaiNews.ID - Prestasi membanggakan kembali ditorehkan oleh atlet Indonesia di kancah internasional. Tim Sepak Bola Amputasi Indonesia resmi lolos menuju ajang Piala Dunia Sepak Bola Amputasi 2022 yang digelar di Istanbul, Turki.
+
+Salah satunya, PSAI bekerjasama dengan Sharp, menjual jersey yang hasil penjualannya akan diserahkan kepada timnas sepak bola amputasi Indonesia. Hasil penjualan jersey tersebut sudah mencapai 200-an juta rupiah, tutur Yudi Yahya.
+
+Keikutsertaan Indonesia menjadi simbol perjuangan dan inspirasi bagi masyarakat luas bahwa keterbatasan fisik bukan penghalang untuk meraih prestasi dunia.`;
+
+    document.getElementById("articleModal").style.display =
+    "flex";
+
+}
+
+/* =========================
+   ARTICLE DISABILITAS
+========================= */
+
+function openDisabilitasArticle(){
+
+    if(!currentUser){
+
+        alert("Silahkan login terlebih dahulu!");
+
+        openLogin();
+
+        return;
+
+    }
+
+    document.getElementById("articleTitle").innerText =
+    "Menembus Tembok Diskriminasi";
+
+    document.getElementById("articleCategory").innerText =
+    "Disabilitas Sosial";
+
+    document.getElementById("articleImage").src =
+    "img/Disabilitas.jpg";
+
+    document.getElementById("articleText").innerText =
+`Mendapatkan pekerjaan yang layak adalah hak setiap warga negara. Namun, bagi jutaan penyandang disabilitas di Indonesia, hak tersebut masih berupa perjuangan panjang yang sarat hambatan.
+
+Di tengah maraknya kampanye inklusivitas, realitas di lapangan menunjukkan bahwa pasar kerja formal masih menutup mata dari potensi besar para talenta disabilitas.
+
+Stigma bahwa penyandang disabilitas kurang produktif juga masih kuat di lingkungan kerja.
+
+Menciptakan ruang kerja inklusif bukan soal belas kasihan, tetapi tentang pemenuhan hak asasi manusia dan keadilan ekonomi.`;
+
+    document.getElementById("articleModal").style.display =
+    "flex";
+
+}
+
+/* =========================
+   ARTICLE ALAM INTUISI
+========================= */
+
+function openAlamIntuisi(){
+
+    if(!currentUser){
+
+        alert("Silahkan login terlebih dahulu!");
+
+        openLogin();
+
+        return;
+
+    }
+
+    document.getElementById("articleTitle").innerText =
+    "Alam Intuisi : Tentang Kesempurnaan";
+
+    document.getElementById("articleCategory").innerText =
+    "Filsafat Kehidupan";
+
+    document.getElementById("articleImage").src =
+    "img/hate.jpg";
+
+    document.getElementById("articleText").innerText =
+`Kesempurnaan sering kali menjadi tujuan yang dikejar banyak manusia. Dalam kehidupan sehari-hari, seseorang berusaha tampil tanpa cela, ingin diakui, dihargai, dan dipandang lebih baik dari orang lain. Namun pada kenyataannya, tidak ada manusia yang benar-benar sempurna.
+
+Dalam sudut pandang filsafat, kesempurnaan bukanlah tentang menjadi tanpa cacat, melainkan tentang bagaimana seseorang mampu memahami dirinya sendiri.
+
+Sering kali seseorang terlalu sibuk mengejar pengakuan hingga lupa bahwa ketenangan lahir dari penerimaan diri.
+
+Karena pada akhirnya, manusia tidak dituntut untuk menjadi sempurna, melainkan untuk terus memperbaiki diri dan memberi makna bagi kehidupan.`;
+
+    document.getElementById("articleModal").style.display =
+    "flex";
+
+}
+
+/* =========================
+   CLOSE ARTICLE
+========================= */
+
+function closeArticle(){
+
+    document.getElementById("articleModal").style.display =
+    "none";
+
+}
+
+function outsideClose(event){
+
+    const modal = document.getElementById("articleModal");
+
+    if(event.target === modal){
+
+        closeArticle();
+
+    }
+
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+const searchInput = document.querySelector(".search-box input");
+
+searchInput.addEventListener("keyup", function(){
+
+    const filter = searchInput.value.toLowerCase();
+
+    const cards = document.querySelectorAll(".hero-card");
+
+    cards.forEach(card => {
+
+        const text = card.innerText.toLowerCase();
+
+        if(text.includes(filter)){
+
+            card.style.display = "block";
+
+        }else{
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+});
+
+/* =========================
+   INIT
+========================= */
+
+updateNavbar();
+
+</script>
+
+</body>
+</html>
